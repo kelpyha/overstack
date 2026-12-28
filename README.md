@@ -73,7 +73,7 @@ The app is signed ad hoc. It runs on the Mac that built it; a copy sent to anoth
 | Settings (pauses) | Escape |
 | Undo / redo (Zen, PC, Map) | Backspace / Backslash |
 | Add garbage / clear board (Zen) | G / K |
-| Board editor (Zen, PC, Map) | E |
+| Board editor (Zen) | E |
 | New puzzle or queue / hint (practice modes) | N / H |
 | Open manual | M (or ⇧⌘M) |
 

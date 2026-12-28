@@ -97,7 +97,7 @@ function restart() {
   if (mode === 'map') loadMap();
   if (practice.active()) practice.setup(game);
   $('side').classList.toggle('hidden', !practice.active());
-  $('edit').classList.toggle('hidden', !MODES[mode].practice || practice.active());
+  $('edit').classList.toggle('hidden', mode !== 'zen');
   fx.reset();
   countdown = mode !== 'zen' && !practice.active() && store.visual.countdown ? 1200 : 0;
   recorded = false; paused = false; texts = []; flashes = []; pcCount = 0;
@@ -649,7 +649,7 @@ function buildPalette() {
   }
 }
 function setEditing(on) {
-  if (on && !MODES[mode].practice) { texts.push({ main: 'No editor here', sub: 'Zen, PC and map modes', age: 0 }); return; }
+  if (on && mode !== 'zen') { texts.push({ main: 'No editor here', sub: 'Zen mode only', age: 0 }); return; }
   editing = on;
   game.releaseAll();
   $('editor').classList.toggle('hidden', !on);
