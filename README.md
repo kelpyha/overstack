@@ -115,7 +115,7 @@ The animated examples in some wiki articles are not included in this repository,
 
 ## License and credits
 
-The code, logo and spritesheet are released under the [MIT License](LICENSE).
+The code and spritesheet are released under the [MIT License](LICENSE). The **Overstack name and logo are not**: all rights are reserved, so a redistributed or modified version needs its own name and logo. See [BRAND.md](BRAND.md).
 
 The manual's articles and diagrams (`src/manual/pages.js`, `src/manual/img/`) and the drill data (`src/drills.js`) come from [Hard Drop Tetris Wiki](https://harddrop.com/wiki/) contributors and are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not MIT. See [src/manual/LICENSE](src/manual/LICENSE). Some articles link to [four.lol](https://four.lol/); none of its content is included.
 
