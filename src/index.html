@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overstack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="menu">
+  <div id="drift" aria-hidden="true"></div>
+  <div class="menubox">
+    <div id="band">
+      <div id="mark"><img src="../assets/logo.svg" alt="Overstack"></div>
+      <div id="cats"></div>
+    </div>
+    <button id="continue"></button>
+  </div>
+</div>
+<div id="content">
+<header>
+  <button id="back">Main menu</button>
+  <h1 id="title"></h1>
+  <div id="variant" class="segmented" role="group"></div>
+  <span id="unit"></span>
+  <span class="spacer"></span>
+  <span id="record"></span>
+  <button id="edit">Board editor</button>
+  <button id="retry">Restart</button>
+  <button id="settingsBtn">Settings</button>
+</header>
+<main>
+  <canvas id="game"></canvas>
+  <div id="editor" class="panel hidden">
+    <h3>Board editor</h3>
+    <p>Drag to paint, right-drag to erase. The game is paused.</p>
+    <div id="palette"></div>
+    <label>Board code</label>
+    <textarea id="code" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="exportBtn">Export</button>
+      <button id="importBtn">Import</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    <div class="row">
+      <button id="saveMap">Save as downstack map</button>
+    </div>
+    <div class="row"><button id="doneEdit" class="primary">Done</button></div>
+    <p id="editorMsg"></p>
+  </div>
+  <div id="side" class="panel hidden">
+    <div id="openerPanel" class="stack">
+      <h3 id="drillName"></h3>
+      <p id="drillSub"></p>
+      <p id="drillAfter" class="dim"></p>
+      <p id="drillProgress"></p>
+      <button id="chooseDrill" class="primary">Choose setup…</button>
+      <div class="row"><button id="prevDrill">Previous</button><button id="nextDrill">Next</button></div>
+      <div class="row"><button id="newQueue">New queue (N)</button><button id="openerHint">Hint (H)</button></div>
+      <label>Guide
+        <select id="guide">
+          <option value="outline">Show the whole outline</option>
+          <option value="hint">Show the next piece only</option>
+          <option value="memory">From memory</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="mirror"> Mirrored</label>
+      <label><input type="checkbox" id="buildable"> Only queues that can build it</label>
+      <button id="openerManual">Read about it in the manual</button>
+      <p id="openerStatus" class="status"></p>
+      <div id="openerNext" class="stack"></div>
+      <p class="dim">R replays this queue. Backspace undoes.</p>
+    </div>
+    <div id="widePanel" class="stack">
+      <h3>4-wide trainer</h3>
+      <p>Clear a line with every piece to keep the combo going.</p>
+      <p id="wideCombo" class="big"></p>
+      <p id="wideStatus" class="status"></p>
+      <div class="row"><button id="wideNew" class="primary">New (N)</button><button id="wideUndo">Undo</button></div>
+      <button id="wideHint">Show best move (H)</button>
+      <label><input type="checkbox" id="wideAuto"> Take back mistakes automatically</label>
+      <label><input type="checkbox" id="wideList"> List every placement</label>
+      <label>Previews used <b id="widePreviewsOut"></b><input type="range" id="widePreviews" min="1" max="12" step="1"></label>
+      <div id="wideMoves"></div>
+    </div>
+    <div id="tspinPanel" class="stack">
+      <h3>T-spin practice</h3>
+      <p>Use the pieces shown to make every T-spin double.</p>
+      <p id="tspinProgress"></p>
+      <label>Pieces before each T <b id="fillersOut"></b><input type="range" id="fillers" min="1" max="6" step="1"></label>
+      <label><input type="checkbox" id="autoNext"> New puzzle after solving</label>
+      <div class="row"><button id="tspinNew" class="primary">New (N)</button><button id="tspinRetry">Retry (R)</button></div>
+      <button id="tspinHint">Show answer (H)</button>
+      <p id="tspinStatus" class="status"></p>
+      <p class="dim">Backspace undoes one piece.</p>
+    </div>
+  </div>
+</main>
+</div>
+<div id="picker" class="hidden overlay">
+  <div class="dialog wide">
+    <nav><input type="text" id="pickerSearch" placeholder="Search openers…" autocomplete="off" spellcheck="false">
+      <span class="spacer"></span><button id="closePicker">Close</button></nav>
+    <div class="picker"><div id="pickerList"></div><div id="pickerGrid"></div></div>
+  </div>
+</div>
+<div id="modal" class="hidden">
+  <div class="dialog">
+    <nav id="tabs"></nav>
+    <div id="settings"></div>
+    <footer>
+      <button id="resetTab">Reset this tab to defaults</button>
+      <span class="spacer"></span>
+      <button id="toMenu">Main menu</button>
+      <button id="closeSettings" class="primary">Done</button>
+    </footer>
+  </div>
+</div>
+<script src="theme.js"></script>
+<script src="engine.js"></script>
+<script src="solver.js"></script>
+<script src="drills.js"></script>
+<script src="fourwide.js"></script>
+<script src="fourwide-panel.js"></script>
+<script src="practice.js"></script>
+<script src="effects.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

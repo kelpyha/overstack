@@ -1,0 +1,12 @@
+build/
+.DS_Store
+.claude/
+skills-lock.json
+
+# working copies of the logo; the app uses assets/logo.svg
+/overstack logo.svg
+/assets/overstack logo (with white outline).svg
+
+# wiki animations and a screenshot taken from other games and tools: not ours to redistribute
+src/manual/img/*.gif
+src/manual/img/i198.png
