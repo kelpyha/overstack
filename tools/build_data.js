@@ -310,7 +310,9 @@ function convert(title, source) {
 }
 
 require('./name_drills.js')(drills);
-const pages = titles.map((t) => ({ t, c: cache.pages[t].cats, h: convert(t, cache.pages[t].text) }));
+// every article here is about openers, so the wiki's bare "Openers" category goes under Miscellaneous
+const tidy = (cats) => [...new Set(cats.map((c) => (c === 'Openers' ? 'Miscellaneous openers' : c)))];
+const pages = titles.map((t) => ({ t, c: tidy(cache.pages[t].cats), h: convert(t, cache.pages[t].text) }));
 const counts = {};
 drills.forEach((d) => { counts[d.page] = (counts[d.page] || 0) + 1; });
 fs.writeFileSync(path.join(out, 'manual', 'pages.js'), 'window.MANUAL = ' + JSON.stringify(pages) + ';\n');

@@ -101,8 +101,8 @@ $('page').addEventListener('click', (e) => {
   }
 });
 
-for (const [value, label] of [['', 'All articles'], ['Guides', 'Guides and techniques'], ['Openers', 'Openers'],
-  ...[...new Set(PAGES.flatMap((p) => p.c))].filter((c) => c !== 'Guides' && c !== 'Openers').sort().map((c) => [c, c])])
+for (const [value, label] of [['', 'All articles'], ['Guides', 'Guides and techniques'],
+  ...[...new Set(PAGES.flatMap((p) => p.c))].filter((c) => c !== 'Guides').sort().map((c) => [c, c])])
   $('cat').add(new Option(label, value));
 $('search').oninput = renderList;
 $('cat').onchange = renderList;
