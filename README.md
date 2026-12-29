@@ -47,7 +47,18 @@
 
 ## Installation
 
-You need macOS 13 or later and the Xcode command line tools. There is no prebuilt download; you build the app yourself, which takes one command.
+Overstack runs on macOS 13 or later, on both Apple silicon and Intel Macs.
+
+### Download
+
+1. Download the `.dmg` from the [latest release](https://github.com/kelpyha/overstack/releases/latest).
+2. Open it and drag Overstack onto the Applications folder.
+3. Open Overstack. macOS blocks it the first time, because the app is not notarized by Apple.
+4. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. (On macOS 13 or 14 you can instead right-click the app and choose **Open**.)
+
+### Build from source
+
+You need the Xcode command line tools.
 
 ```sh
 xcode-select --install          # skip if you already have the tools
@@ -57,9 +68,7 @@ cd overstack
 open build/Overstack.app
 ```
 
-To keep it, drag `build/Overstack.app` into Applications. To update, run `git pull` and `./build.sh` again.
-
-The app is signed ad hoc. It runs on the Mac that built it; a copy sent to another Mac will be flagged as coming from an unidentified developer.
+To update, run `git pull` and `./build.sh` again. `./dmg.sh` packages a disk image like the one in the release.
 
 ## Controls
 
