@@ -118,22 +118,3 @@ The animated examples in some wiki articles are not included in this repository,
 Copyright (c) 2026 kelpyha. The code and spritesheet are free software under the [GNU General Public License v3.0](LICENSE): you may use, change and share them, and anything you distribute that is built on them must be released under the same license, with its source. There is no warranty. The **Overstack name and logo are not**: all rights are reserved, so a redistributed or modified version needs its own name and logo. See [BRAND.md](BRAND.md).
 
 The manual's articles and diagrams (`src/manual/pages.js`, `src/manual/img/`) and the drill data (`src/drills.js`) come from [Hard Drop Tetris Wiki](https://harddrop.com/wiki/) contributors and are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not the GPL. See [src/manual/LICENSE](src/manual/LICENSE). Some articles link to [four.lol](https://four.lol/); none of its content is included.
-
-Overstack is an independent fan project. It is not affiliated with or endorsed by The Tetris Company, TETR.IO, Jstris or osu!. Tetris is a trademark of its owner.
-
-## Accuracy notes
-
-- SRS kick tables, Jstris attack / combo / scoring tables: tetris.wiki/SRS and
-  harddrop.com/wiki/Jstris.
-- "Multiplier" attack: tetris.wiki/TETR.IO gives the combo formula and B2B
-  charging / surge. The per-clear base values are from memory.
-- SRS+ I kicks and 180 kicks: from memory (the wiki only has them as images).
-  A test checks they are left/right symmetric, not that they match TETR.IO.
-- DCD, safe lock, soft drop speed, all-clear bonus and opener phase are close
-  approximations, not exact copies of any one game.
-
-## Not included yet
-
-Online multiplayer, CPU opponent, replays, music, custom sound packs, Puyo,
-item/swap/fusion modes, Big mode, pentominoes, ARS and other rotation systems,
-fumen import.
